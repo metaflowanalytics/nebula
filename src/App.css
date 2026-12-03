@@ -504,3 +504,144 @@ a {
 .workshop-gallery figcaption { padding:14px; color:#cbd5e1; font-size:14px; line-height:1.5; }
 @media(max-width:900px){.workshop-gallery{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:480px){.workshop-gallery{grid-template-columns:1fr;}}
+
+
+/* Improved website navigation */
+
+html {
+  scroll-padding-top: 140px;
+}
+
+.nav-wrap {
+  gap: 24px;
+}
+
+.nav {
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+.contact-email {
+  color: #1d4ed8;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #020617;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 24px #0005;
+}
+
+.brand:focus-visible,
+.nav a:focus-visible,
+.mobile-menu-toggle:focus-visible,
+.back-to-top:focus-visible,
+.contact-email:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+  html {
+    scroll-padding-top: 115px;
+  }
+
+  .nav-wrap {
+    position: relative;
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+  }
+
+  .brand-name {
+    font-size: clamp(18px, 4vw, 26px);
+  }
+
+  .brand-subtitle {
+    font-size: clamp(11px, 2.5vw, 15px);
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    color: white;
+    background: #0f172a;
+    cursor: pointer;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav.nav-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #020617;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 16px;
+    border-bottom: 1px solid #334155;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .nav a {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .nav a:hover {
+    background: #1e293b;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

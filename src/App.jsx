@@ -1,4 +1,8 @@
+import { useEffect, useState } from "react";
 import {
+  ArrowUp,
+  Menu,
+  X,
   Rocket,
   ShieldCheck,
   Cpu,
@@ -11,12 +15,26 @@ import {
 } from "lucide-react";
 import "./App.css";
 
+
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 400);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="site">
+    <div className="site" id="home">
       <header className="header">
         <div className="nav-wrap">
-          <div className="brand">
+          
+<a className="brand" href="#home"
+   aria-label="Nebula Aerospace home"
+   onClick={() => setMenuOpen(false)}>
             <div className="brand-icon">
               <Rocket size={22} />
             </div>
@@ -24,13 +42,35 @@ export default function App() {
               <div className="brand-name">Nebula Aerospace</div>
               <div className="brand-subtitle">Youth Aerospace & STEM Innovation</div>
             </div>
-          </div>
+          </a>
 
-          <nav className="nav">
-            <a href="#about">About</a>
-            <a href="#programs">Programs</a>
-            <a href="#safety">Safety</a>
-            <a href="#contact">Contact</a>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+
+          <nav id="main-nav"
+               aria-label="Main navigation"
+               className={`nav${menuOpen ? " nav-open" : ""}`}>
+            {[
+              ["#home", "Home"],
+              ["#about", "About"],
+              ["#programs", "Programs"],
+              ["#upcoming", "Upcoming Events"],
+              ["#safety", "Safety"],
+              ["#contact", "Contact"]
+            ].map(([href, label]) => (
+              <a key={href} href={href}
+                 onClick={() => setMenuOpen(false)}>
+                {label}
+              </a>
+            ))}
           </nav>
         </div>
       </header>
@@ -190,7 +230,7 @@ export default function App() {
 	
 	
           {/* Upcoming Programs 2027 */}
-          <div style={{ maxWidth: "1180px", margin: "60px auto 0" }}>
+          <div id="upcoming" style={{ maxWidth: "1180px", margin: "60px auto 0" }}>
             <p className="section-label">Upcoming Programs</p>
             <h2>2027 Youth Aerospace & STEM Workshops</h2>
 
@@ -271,7 +311,7 @@ export default function App() {
             <div className="contact-card">
               <Mail />
               <h3>Email</h3>
-              <p>contact@nebulaaerospace.org</p>
+              <p><a className="contact-email" href="mailto:info@nebulaspace.org">info@nebulaspace.org</a></p>
             </div>
           </div>
         </section>
@@ -281,6 +321,15 @@ export default function App() {
         <p>© {new Date().getFullYear()} Nebula Aerospace. All rights reserved.</p>
         <p>Nebula Aerospace is a registered Washington State nonprofit corporation.</p>
       </footer>
+
+      {showTop && (
+        <a className="back-to-top" href="#home"
+           aria-label="Back to top"
+           onClick={() => setMenuOpen(false)}>
+          <ArrowUp size={20} aria-hidden="true" />
+          <span>Back to top</span>
+        </a>
+      )}
     </div>
   );
 }
