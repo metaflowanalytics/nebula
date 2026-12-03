@@ -56,7 +56,7 @@ export default function App() {
               </div>
 
               <p className="disclaimer">
-                Washington nonprofit corporation.
+                A Washington-based nonprofit organization dedicated to youth aerospace and STEM education.
               </p>
             </div>
 
@@ -151,7 +151,102 @@ export default function App() {
               <p>Students prepare for educational aerospace and engineering challenges.</p>
             </div>
           </div>
+
+          <article className="workshop-summary" aria-labelledby="workshop-2026-title">
+            <p className="section-label">Community Youth STEM Activities</p>
+            <h3 id="workshop-2026-title">2026 Workshop Summary</h3>
+            <p><strong>Date:</strong> July 2026 | <strong>Location:</strong> Redmond, Washington, USA</p>
+            <p><strong>Community Outreach:</strong> Middle and high schools in the Bellevue School District</p>
+            <p>In July 2026, Nebula Aerospace conducted hands-on aerospace and STEM workshop activities in Redmond, Washington, with outreach to middle and high schools across the Bellevue School District to encourage youth participation.</p>
+            <p>Students engaged in model rocketry, collaborative learning, rocket preparation, and outdoor launch activities with adult guidance. These activities provided opportunities to connect science and engineering concepts with practical, real-world experiences while developing teamwork and problem-solving skills.</p>
+            <p>Through these community-focused initiatives, Nebula Aerospace aims to make aerospace and STEM education more accessible to local youth and inspire the next generation of engineers and innovators.</p>
+            <h4>Workshop Highlights</h4>
+            <ul>
+              <li>Hands-on model rocketry and aerospace education.</li>
+              <li>Student collaboration and practical experimentation.</li>
+              <li>Adult guidance and outdoor rocket launch activities.</li>
+              <li>Community outreach to middle and high schools.</li>
+            </ul>
+            <div className="workshop-gallery">
+              {[
+                ["L1.jpeg", "Youth rocketry experience and adult mentorship"],
+                ["Local1.jpeg", "Collaborative model rocket preparation"],
+                ["Local2.jpeg", "Hands-on aerospace learning and teamwork"],
+              ].map(([file, caption]) => (
+                <figure key={file}>
+                  <img src={`${import.meta.env.BASE_URL}workshops/2026/${file}`} alt={caption} loading="lazy" />
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+              <figure>
+                <video controls playsInline preload="metadata" aria-label="Outdoor rocket launch demonstration">
+                  <source src={`${import.meta.env.BASE_URL}workshops/2026/L1_Learn.mp4`} type="video/mp4" />
+                  Your browser does not support embedded video.
+                </video>
+                <figcaption>Outdoor rocket launch demonstration</figcaption>
+              </figure>
+            </div>
+          </article>
+	
+	
+          {/* Upcoming Programs 2027 */}
+          <div style={{ maxWidth: "1180px", margin: "60px auto 0" }}>
+            <p className="section-label">Upcoming Programs</p>
+            <h2>2027 Youth Aerospace & STEM Workshops</h2>
+
+            <p>
+              Hands-on learning opportunities for middle and high
+              school students to explore aerospace engineering,
+              develop practical skills, and work together on
+              exciting STEM projects.
+            </p>
+
+            <div className="card-grid" style={{
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))"
+            }}>
+              <div className="card glass-card">
+                <Wrench size={30} />
+                <p className="section-label">March 2027 | Planned</p>
+                <h3>3D Design & Printing for Rocketry</h3>
+                <p>
+                  Students will learn the basics of 3D design and
+                  printing by creating model rocket components using
+                  computer-aided design (CAD) software. Middle and
+                  high school students will explore shapes, materials,
+                  and design concepts while turning their digital
+                  ideas into physical parts. The workshop will
+                  encourage creativity, teamwork, and practical
+                  problem-solving through hands-on engineering
+                  activities.
+                </p>
+              </div>
+
+              <div className="card glass-card">
+                <ShieldCheck size={30} />
+                <p className="section-label">July 2027 | Planned</p>
+                <h3>Parachute Recovery Systems</h3>
+                <p>
+                  Students will explore how parachutes help model
+                  rockets return safely to the ground. Middle and
+                  high school students will learn about air
+                  resistance, parachute shapes, materials, and
+                  recovery principles. Through simple prototypes
+                  and supervised drop experiments, students will
+                  develop teamwork, critical thinking, and an
+                  understanding of safe aerospace engineering
+                  practices.
+                </p>
+              </div>
+            </div>
+
+            <p style={{ fontSize: "14px", marginTop: "24px" }}>
+              Detailed schedules and participation information will
+              be announced closer to the workshop dates.
+            </p>
+          </div>
+
         </section>
+
 
         <section id="safety" className="section light-section">
           <p className="section-label dark-label">Safety</p>
@@ -184,7 +279,7 @@ export default function App() {
 
       <footer className="footer">
         <p>© {new Date().getFullYear()} Nebula Aerospace. All rights reserved.</p>
-        <p>Washington nonprofit corporation.</p>
+        <p>Nebula Aerospace is a registered Washington State nonprofit corporation.</p>
       </footer>
     </div>
   );
