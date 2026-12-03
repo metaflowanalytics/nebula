@@ -645,3 +645,16 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Compact Back to Top button */
+.back-to-top {
+  font-size: 11px;
+  padding: 7px 10px;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.back-to-top svg {
+  width: 14px;
+  height: 14px;
+}
